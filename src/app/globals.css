@@ -1,0 +1,92 @@
+@import "tailwindcss";
+
+/* Base color values as CSS custom properties (switchable by .dark class) */
+:root {
+  --cs-primary: #E8611A;
+  --cs-primary-dark: #C74E12;
+  --cs-primary-light: #F4A261;
+  --cs-court-dark: #3B2314;
+  --cs-court-mid: #7B4B2A;
+  --cs-court-light: #DEB887;
+  --cs-court-surface: #FAF7F2;
+  --cs-court-wood: #F5F0E8;
+  --cs-shadow-card: 0 2px 8px rgba(59, 35, 20, 0.08);
+  --cs-shadow-card-hover: 0 4px 16px rgba(59, 35, 20, 0.12);
+}
+
+.dark {
+  --cs-primary: #F4A261;
+  --cs-primary-dark: #E8611A;
+  --cs-primary-light: #F4A261;
+  --cs-court-dark: #F5F0E8;
+  --cs-court-mid: #B8956A;
+  --cs-court-light: #3D3228;
+  --cs-court-surface: #1A1714;
+  --cs-court-wood: #2A2420;
+  --cs-shadow-card: 0 2px 8px rgba(0, 0, 0, 0.3);
+  --cs-shadow-card-hover: 0 4px 16px rgba(0, 0, 0, 0.4);
+}
+
+@theme inline {
+  --color-primary: var(--cs-primary);
+  --color-primary-dark: var(--cs-primary-dark);
+  --color-primary-light: var(--cs-primary-light);
+
+  --color-court-dark: var(--cs-court-dark);
+  --color-court-mid: var(--cs-court-mid);
+  --color-court-light: var(--cs-court-light);
+  --color-court-surface: var(--cs-court-surface);
+  --color-court-wood: var(--cs-court-wood);
+
+  --color-success: #2D8F4E;
+  --color-warning: #E8A817;
+  --color-danger: #C0392B;
+  --color-info: #2980B9;
+
+  --font-display: var(--font-oswald);
+  --font-body: var(--font-barlow);
+  --font-stat: var(--font-barlow-semi-condensed);
+  --font-code: var(--font-jetbrains-mono);
+
+  --shadow-card: var(--cs-shadow-card);
+  --shadow-card-hover: var(--cs-shadow-card-hover);
+
+  --radius-card: 12px;
+}
+
+@layer base {
+  body {
+    background-color: var(--cs-court-surface);
+    color: var(--cs-court-dark);
+    font-family: var(--font-body);
+  }
+
+  @keyframes streak-pulse {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(232, 97, 26, 0.4); }
+    50% { box-shadow: 0 0 12px 4px rgba(232, 97, 26, 0.2); }
+  }
+
+  @keyframes fade-up {
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes count-up {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+}
+
+@layer utilities {
+  .animate-streak-pulse {
+    animation: streak-pulse 2s ease-in-out infinite;
+  }
+
+  .animate-fade-up {
+    animation: fade-up 400ms ease-out both;
+  }
+
+  .animate-count-up {
+    animation: count-up 600ms ease-out both;
+  }
+}
